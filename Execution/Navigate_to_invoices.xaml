@@ -1,0 +1,559 @@
+﻿<Activity mc:Ignorable="sap sap2010 sads" x:Class="Extract_Invoices"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities"
+ xmlns:sads="http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+ xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib"
+ xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_ConfigMap" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Extract_Invoices_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Word</AssemblyReference>
+      <AssemblyReference>UiPath.Python</AssemblyReference>
+      <AssemblyReference>UiPath.PDF</AssemblyReference>
+      <AssemblyReference>UiPath.Java.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Cryptography</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualStudio.Services.Common</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Plugin.Workflow</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Based on the VB 'now' function, the workflow inserts the right dates" DisplayName="Navigate_to_invoices" sap2010:WorkflowViewState.IdRef="Sequence_5">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Default="[Now.Year]" Name="year" />
+      <Variable x:TypeArguments="x:Int32" Name="testingFlag" />
+      <Variable x:TypeArguments="x:String" Name="usePrevMonth" />
+    </Sequence.Variables>
+    <Assign sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[usePrevMonth]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[in_configMap("mea3.arva.testing.mode")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:BrowserScope Browser="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" UiBrowser="{x:Null}" BrowserType="Chrome" DisplayName="Attach Browser " sap2010:WorkflowViewState.IdRef="BrowserScope_1" InformativeScreenshot="e602bec9370a5d53e364edc704b0f764" Selector="&lt;html app='chrome.exe' title='GIS e-invoicing' /&gt;">
+      <ui:BrowserScope.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+          </ActivityAction.Argument>
+          <If Condition="[usePrevMonth = &quot;True&quot;]" sap2010:WorkflowViewState.IdRef="If_8">
+            <If.Then>
+              <Sequence DisplayName="Month Selection" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                <ui:LogMessage DisplayName="Log" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Invoices of the month &quot; + (Now.Month -1).ToString  + &quot; searched for&quot;]" />
+                <Switch x:TypeArguments="x:Int32" DisplayName="First Date Selection" Expression="[Now.Month - 1]" sap2010:WorkflowViewState.IdRef="Switch`1_4">
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="1" Activate="True" ClickBeforeTyping="False" DisplayName="Jannuary" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_42" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/01/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="91af7d5db33ecd9912c980418dc0fb3d" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="2" Activate="True" ClickBeforeTyping="False" DisplayName="February" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_43" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/02/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="91af7d5db33ecd9912c980418dc0fb3d" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="3" Activate="True" ClickBeforeTyping="False" DisplayName="March" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_44" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/03/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="4" Activate="True" ClickBeforeTyping="False" DisplayName="April" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_45" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/04/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="5" Activate="True" ClickBeforeTyping="False" DisplayName="May" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_46" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/05/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="6" Activate="True" ClickBeforeTyping="False" DisplayName="June" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_47" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/06/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="7" Activate="True" ClickBeforeTyping="False" DisplayName="July" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_48" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/07/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="8" Activate="True" ClickBeforeTyping="False" DisplayName="August" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_49" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/08/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="9" Activate="True" ClickBeforeTyping="False" DisplayName="September" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_50" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/09/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="10" Activate="True" ClickBeforeTyping="False" DisplayName="October" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_51" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/10/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="11" Activate="True" ClickBeforeTyping="False" DisplayName="November" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_52" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/11/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="0" Activate="True" ClickBeforeTyping="False" DisplayName="December" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_53" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/12/&quot; + (Year - 1).ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                </Switch>
+                <Switch x:TypeArguments="x:Int32" DisplayName="Last Date Selection" Expression="[Now.Month - 1]" sap2010:WorkflowViewState.IdRef="Switch`1_5">
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="1" Activate="True" ClickBeforeTyping="False" DisplayName="Jannuary" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_54" SendWindowMessages="False" SimulateType="False" Text="[&quot;31/01/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="2" Activate="True" ClickBeforeTyping="False" DisplayName="February" EmptyField="False" sap2010:WorkflowViewState.IdRef="TypeInto_55" SendWindowMessages="False" SimulateType="False" Text="[&quot;28/02/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="3" Activate="True" ClickBeforeTyping="False" DisplayName="March" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_56" SendWindowMessages="False" SimulateType="False" Text="[&quot;31/03/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="4" Activate="True" ClickBeforeTyping="False" DisplayName="April" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_57" SendWindowMessages="False" SimulateType="False" Text="[&quot;30/04/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="5" Activate="True" ClickBeforeTyping="False" DisplayName="May" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_58" SendWindowMessages="False" SimulateType="False" Text="[&quot;31/05/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="6" Activate="True" ClickBeforeTyping="False" DisplayName="June" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_59" SendWindowMessages="False" SimulateType="False" Text="[&quot;30/06/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="7" Activate="True" ClickBeforeTyping="False" DisplayName="July" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_60" SendWindowMessages="False" SimulateType="False" Text="[&quot;31/07/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="8" Activate="True" ClickBeforeTyping="False" DisplayName="August" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_61" SendWindowMessages="False" SimulateType="False" Text="[&quot;31/08/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="9" Activate="True" ClickBeforeTyping="False" DisplayName="September" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_62" SendWindowMessages="False" SimulateType="False" Text="[&quot;30/09/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="10" Activate="True" ClickBeforeTyping="False" DisplayName="October" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_63" SendWindowMessages="False" SimulateType="False" Text="[&quot;31/10/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="11" Activate="True" ClickBeforeTyping="False" DisplayName="November" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_64" SendWindowMessages="False" SimulateType="False" Text="[&quot;30/11/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="0" Activate="True" ClickBeforeTyping="False" DisplayName="December" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_65" SendWindowMessages="False" SimulateType="False" Text="[&quot;31/12/&quot; + (Year - 1).ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                </Switch>
+                <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Search" sap2010:WorkflowViewState.IdRef="Click_28" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                  <ui:Click.CursorPosition>
+                    <ui:CursorPosition Position="Center">
+                      <ui:CursorPosition.OffsetX>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetX>
+                      <ui:CursorPosition.OffsetY>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetY>
+                    </ui:CursorPosition>
+                  </ui:Click.CursorPosition>
+                  <ui:Click.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="cc8d7f5271c73b71cc971419903973cd" Selector="&lt;webctrl aaname='Rechercher' tag='BUTTON' /&gt;" WaitForReady="INTERACTIVE" />
+                  </ui:Click.Target>
+                </ui:Click>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Month Selection" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                <ui:LogMessage DisplayName="Log Message" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Invoices of the month &quot; + (Now.Month).ToString  + &quot; searched for&quot;]" />
+                <Switch x:TypeArguments="x:Int32" DisplayName="First Date Selection" Expression="[Now.Month]" sap2010:WorkflowViewState.IdRef="Switch`1_6">
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="1" Activate="True" ClickBeforeTyping="False" DisplayName="Jannuary" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_66" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/01/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="91af7d5db33ecd9912c980418dc0fb3d" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="2" Activate="True" ClickBeforeTyping="False" DisplayName="February" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_67" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/02/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="91af7d5db33ecd9912c980418dc0fb3d" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="3" Activate="True" ClickBeforeTyping="False" DisplayName="March" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_68" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/03/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="4" Activate="True" ClickBeforeTyping="False" DisplayName="April" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_69" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/04/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="5" Activate="True" ClickBeforeTyping="False" DisplayName="May" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_70" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/05/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="6" Activate="True" ClickBeforeTyping="False" DisplayName="June" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_71" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/06/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="7" Activate="True" ClickBeforeTyping="False" DisplayName="July" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_72" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/07/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="8" Activate="True" ClickBeforeTyping="False" DisplayName="August" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_73" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/08/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="9" Activate="True" ClickBeforeTyping="False" DisplayName="September" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_74" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/09/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="10" Activate="True" ClickBeforeTyping="False" DisplayName="October" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_75" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/10/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="11" Activate="True" ClickBeforeTyping="False" DisplayName="November" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_76" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/11/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="12" Activate="True" ClickBeforeTyping="False" DisplayName="December" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_77" SendWindowMessages="False" SimulateType="False" Text="[&quot;01/12/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (du)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                </Switch>
+                <Switch x:TypeArguments="x:Int32" DisplayName="Last Date Selection" Expression="[Now.Month]" sap2010:WorkflowViewState.IdRef="Switch`1_7">
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="1" Activate="True" ClickBeforeTyping="False" DisplayName="Jannuary" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_78" SendWindowMessages="False" SimulateType="False" Text="[&quot;26/01/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="2" Activate="True" ClickBeforeTyping="False" DisplayName="February" EmptyField="False" sap2010:WorkflowViewState.IdRef="TypeInto_79" SendWindowMessages="False" SimulateType="False" Text="[&quot;26/02/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="3" Activate="True" ClickBeforeTyping="False" DisplayName="March" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_80" SendWindowMessages="False" SimulateType="False" Text="[&quot;26/03/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="4" Activate="True" ClickBeforeTyping="False" DisplayName="April" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_81" SendWindowMessages="False" SimulateType="False" Text="[&quot;26/04/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="5" Activate="True" ClickBeforeTyping="False" DisplayName="May" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_82" SendWindowMessages="False" SimulateType="False" Text="[&quot;26/05/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="6" Activate="True" ClickBeforeTyping="False" DisplayName="June" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_83" SendWindowMessages="False" SimulateType="False" Text="[&quot;26/06/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="7" Activate="True" ClickBeforeTyping="False" DisplayName="July" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_84" SendWindowMessages="False" SimulateType="False" Text="[&quot;26/07/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="8" Activate="True" ClickBeforeTyping="False" DisplayName="August" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_85" SendWindowMessages="False" SimulateType="False" Text="[&quot;26/08/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="9" Activate="True" ClickBeforeTyping="False" DisplayName="September" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_86" SendWindowMessages="False" SimulateType="False" Text="[&quot;26/09/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="10" Activate="True" ClickBeforeTyping="False" DisplayName="October" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_87" SendWindowMessages="False" SimulateType="False" Text="[&quot;26/10/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="11" Activate="True" ClickBeforeTyping="False" DisplayName="November" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_88" SendWindowMessages="False" SimulateType="False" Text="[&quot;26/11/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                  <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" x:Key="12" Activate="True" ClickBeforeTyping="False" DisplayName="December" EmptyField="True" sap2010:WorkflowViewState.IdRef="TypeInto_89" SendWindowMessages="False" SimulateType="False" Text="[&quot;26/12/&quot; + Year.ToString]">
+                    <ui:TypeInto.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="f0715dfaa782d5fe2982fe810d499229" Selector="&lt;webctrl tag='INPUT' colName='Date du document (au)' /&gt;" WaitForReady="INTERACTIVE" />
+                    </ui:TypeInto.Target>
+                  </ui:TypeInto>
+                </Switch>
+                <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Search" sap2010:WorkflowViewState.IdRef="Click_29" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                  <ui:Click.CursorPosition>
+                    <ui:CursorPosition Position="Center">
+                      <ui:CursorPosition.OffsetX>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetX>
+                      <ui:CursorPosition.OffsetY>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetY>
+                    </ui:CursorPosition>
+                  </ui:Click.CursorPosition>
+                  <ui:Click.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" TimeoutMS="{x:Null}" InformativeScreenshot="cc8d7f5271c73b71cc971419903973cd" Selector="&lt;webctrl aaname='Rechercher' tag='BUTTON' /&gt;" WaitForReady="INTERACTIVE" />
+                  </ui:Click.Target>
+                </ui:Click>
+              </Sequence>
+            </If.Else>
+          </If>
+        </ActivityAction>
+      </ui:BrowserScope.Body>
+    </ui:BrowserScope>
+    <sads:DebugSymbol.Symbol>d0ZDOlxSUEFcdWlwYXRoXzExXFZlbmRvclBvcnRhbEFydmFsXEV4ZWN1dGlvblxOYXZpZ2F0ZV90b19pbnZvaWNlcy54YW1sqwFPA4kDDgIBAVEzUT8CAQJVBVwOAwHaAV0FhwMXAgEDWjBaWAMB3QFXMVc/AwHbAV2QAl3JAgMB2QFjC4QDEAIBBGMZYzwCAQVlD/IBGgIBcPUBD4IDGgIBB2YRZtYBAwHXAWcRpAEaAwGlAaUBEeIBGgIBc+MBEfEBHAIBcfYBEfYB2wECAW73ARG0AhoCATy1AhHyAhoCAQrzAhGBAxwCAQhmdmbTAQMB2AFnYWdyAwGmAWgTbCEDAdMBbRNxIQMBzwFyE3YhAwHLAXcTeyEDAccBfBOAASEDAcMBgQEThQEhAwG/AYYBE4oBIQMBuwGLAROPASEDAbcBkAETlAEhAwGzAZUBE5kBIQMBrwGaAROeASEDAasBnwETowEhAwGnAaUBYKUBcQIBdKYBE6oBIQMBoQGrAROvASEDAZ0BsAETtAEhAwGZAbUBE7kBIQMBlQG6ARO+ASEDAZEBvwETwwEhAwGNAcQBE8gBIQMBiQHJARPNASEDAYUBzgET0gEhAwGBAdMBE9cBIQIBfdgBE9wBIQIBed0BE+EBIQIBde8BpAHvAdgBAgFy9gF+9gHYAQIBb/cBYfcBbgIBPfgBE/wBIQIBav0BE4ECIQIBZoICE4YCIQIBYocCE4sCIQIBXowCE5ACIQIBWpECE5UCIQIBVpYCE5oCIQIBUpsCE58CIQIBTqACE6QCIQIBSqUCE6kCIQIBRqoCE64CIQIBQq8CE7MCIQIBPrUCYLUCbQIBC7YCE7oCIQIBOLsCE78CIQIBNMACE8QCIQIBMMUCE8kCIQIBLMoCE84CIQIBKM8CE9MCIQIBJNQCE9gCIQIBINkCE90CIQIBHN4CE+ICIQIBGOMCE+cCIQIBFOgCE+wCIQIBEO0CE/ECIQIBDP8CpAH/AtgBAgEJaqYBauUBAwHWAWimAmjMAgMB1AFvpgFv5QEDAdIBbaYCbcwCAwHQAXSmAXTlAQMBzgFyowJyyQIDAcwBeaYBeeUBAwHKAXejAnfJAgMByAF+pgF+5QEDAcYBfKECfMcCAwHEAYMBpgGDAeUBAwHCAYEBogKBAcgCAwHAAYgBpgGIAeUBAwG+AYYBogKGAcgCAwG8AY0BpgGNAeUBAwG6AYsBpAKLAcoCAwG4AZIBpgGSAeUBAwG2AZABpwKQAc0CAwG0AZcBpgGXAeUBAwGyAZUBpgKVAcwCAwGwAZwBpgGcAeUBAwGuAZoBpwKaAc0CAwGsAaEBpgGhAeUBAwGqAZ8BpgKfAdICAwGoAagBpgGoAeUBAwGkAaYBpgKmAcwCAwGiAa0BpgGtAeUBAwGgAasBpwKrAc0CAwGeAbIBpgGyAeUBAwGcAbABowKwAckCAwGaAbcBpgG3AeUBAwGYAbUBowK1AckCAwGWAbwBpgG8AeUBAwGUAboBoQK6AccCAwGSAcEBpgHBAeUBAwGQAb8BogK/AcgCAwGOAcYBpgHGAeUBAwGMAcQBogLEAcgCAwGKAcsBpgHLAeUBAwGIAckBpALJAcoCAwGGAdABpgHQAeUBAwGEAc4BpwLOAc0CAwGCAdUBpgHVAeUBAwGAAdMBpgLTAcwCAgF+2gGmAdoB5QECAXzYAacC2AHNAgIBet8BpgHfAeUBAgF43QGmAt0B0gICAXb6AaYB+gHlAQIBbfgBpgL4AcwCAgFr/wGmAf8B5QECAWn9AaYC/QHMAgIBZ4QCpgGEAuUBAgFlggKjAoICyQICAWOJAqYBiQLlAQIBYYcCowKHAskCAgFfjgKmAY4C5QECAV2MAqECjALHAgIBW5MCpgGTAuUBAgFZkQKiApECyAICAVeYAqYBmALlAQIBVZYCogKWAsgCAgFTnQKmAZ0C5QECAVGbAqQCmwLKAgIBT6ICpgGiAuUBAgFNoAKnAqACzQICAUunAqYBpwLlAQIBSaUCpgKlAswCAgFHrAKmAawC5QECAUWqAqcCqgLNAgIBQ7ECpgGxAuUBAgFBrwKnAq8CzQICAT+4AqYBuALlAQIBO7YCpgK2AswCAgE5vQKmAb0C5QECATe7AqcCuwLNAgIBNcICpgHCAuUBAgEzwAKjAsACyQICATHHAqYBxwLlAQIBL8UCowLFAskCAgEtzAKmAcwC5QECASvKAqECygLHAgIBKdECpgHRAuUBAgEnzwKiAs8CyAICASXWAqYB1gLlAQIBI9QCogLUAsgCAgEh2wKmAdsC5QECAR/ZAqQC2QLKAgIBHeACpgHgAuUBAgEb3gKnAt4CzQICARnlAqYB5QLlAQIBF+MCpgLjAswCAgEV6gKmAeoC5QECARPoAqcC6ALNAgIBEe8CpgHvAuUBAgEP7QKnAu0CzQICAQ0=</sads:DebugSymbol.Symbol>
+  </Sequence>
+  <sap2010:WorkflowViewState.ViewStateManager>
+    <sap2010:ViewStateManager>
+      <sap2010:ViewStateData Id="Assign_1" sap:VirtualizedContainerService.HintSize="1035,60" />
+      <sap2010:ViewStateData Id="LogMessage_1" sap:VirtualizedContainerService.HintSize="476,91">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="TypeInto_42" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_43" sap:VirtualizedContainerService.HintSize="314,134">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="TypeInto_44" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_45" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_46" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_47" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_48" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_49" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_50" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_51" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_52" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_53" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="Switch`1_4" sap:VirtualizedContainerService.HintSize="476,2643">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="TypeInto_54" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_55" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_56" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_57" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_58" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_59" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_60" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_61" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_62" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_63" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_64" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_65" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="Switch`1_5" sap:VirtualizedContainerService.HintSize="476,2643">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="Click_28" sap:VirtualizedContainerService.HintSize="476,106">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="Sequence_9" sap:VirtualizedContainerService.HintSize="498,5727">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="LogMessage_2" sap:VirtualizedContainerService.HintSize="476,91" />
+      <sap2010:ViewStateData Id="TypeInto_66" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_67" sap:VirtualizedContainerService.HintSize="314,134">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="TypeInto_68" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_69" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_70" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_71" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_72" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_73" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_74" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_75" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_76" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_77" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="Switch`1_6" sap:VirtualizedContainerService.HintSize="476,2643">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="TypeInto_78" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_79" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_80" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_81" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_82" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_83" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_84" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_85" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_86" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_87" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_88" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="TypeInto_89" sap:VirtualizedContainerService.HintSize="314,134" />
+      <sap2010:ViewStateData Id="Switch`1_7" sap:VirtualizedContainerService.HintSize="476,2643">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="Click_29" sap:VirtualizedContainerService.HintSize="476,106">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="Sequence_10" sap:VirtualizedContainerService.HintSize="498,5727">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="If_8" sap:VirtualizedContainerService.HintSize="1021,5874" />
+      <sap2010:ViewStateData Id="BrowserScope_1" sap:VirtualizedContainerService.HintSize="1035,6020">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="Sequence_5" sap:VirtualizedContainerService.HintSize="1057,6244">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="Extract_Invoices_1" sap:VirtualizedContainerService.HintSize="1097,6324">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+            <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+    </sap2010:ViewStateManager>
+  </sap2010:WorkflowViewState.ViewStateManager>
+</Activity>
