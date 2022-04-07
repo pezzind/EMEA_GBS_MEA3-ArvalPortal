@@ -14,32 +14,62 @@
     "UiPath.IntelligentOCR.Activities": "[1.5.0]",
     "UiPath.Mail.Activities": "[1.3.0]",
     "UiPath.PDF.Activities": "[1.3.1]",
-    "UiPath.System.Activities": "[19.2.0]",
+    "UiPath.System.Activities": "[21.10.4]",
     "UiPath.Terminal.Activities": "[1.3.0]",
     "UiPath.UIAutomation.Activities": "[19.2.0]",
     "UiPath.Vision": "[1.3.0]",
     "UiPath.WebAPI.Activities": "[1.4.1]",
     "UiPath.Word.Activities": "[1.3.0]"
   },
-  "schemaVersion": "3.2",
-  "studioVersion": "18.4.1.0",
-  "projectVersion": "1.0.7807.15186",
+  "webServices": [],
+  "entitiesStores": [],
+  "schemaVersion": "4.0",
+  "studioVersion": "21.10.5.0",
+  "projectVersion": "2021.1.0",
   "runtimeOptions": {
     "autoDispose": false,
+    "netFrameworkLazyLoading": false,
     "isPausable": true,
+    "isAttended": false,
+    "requiresUserInteraction": true,
+    "supportsPersistence": false,
     "excludedLoggedData": [
       "Private:*",
       "*password*"
-    ]
+    ],
+    "executionType": "Workflow",
+    "readyForPiP": false,
+    "startsInPiP": false,
+    "mustRestoreAllDependencies": false
   },
-  "projectType": "Workflow",
-  "libraryOptions": {
-    "includeOriginalXaml": false,
-    "privateWorkflows": []
+  "designOptions": {
+    "projectProfile": "Developement",
+    "outputType": "Process",
+    "libraryOptions": {
+      "includeOriginalXaml": false,
+      "privateWorkflows": []
+    },
+    "processOptions": {
+      "ignoredFiles": []
+    },
+    "fileInfoCollection": [],
+    "modernBehavior": false
   },
   "arguments": {
     "input": [],
     "output": []
   },
-  "webServices": []
+  "expressionLanguage": "VisualBasic",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "e6064fb0-4e70-4735-aa2f-aed3abd88403",
+      "input": [],
+      "output": []
+    }
+  ],
+  "isTemplate": false,
+  "templateProjectData": {},
+  "publishData": {},
+  "targetFramework": "Legacy"
 }
