@@ -6,7 +6,7 @@
   <mva:VisualBasic.Settings>
     <x:Null />
   </mva:VisualBasic.Settings>
-  <sap:VirtualizedContainerService.HintSize>3254,11632</sap:VirtualizedContainerService.HintSize>
+  <sap:VirtualizedContainerService.HintSize>3294,12175</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>Extract_invoices_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
@@ -32,6 +32,9 @@
       <x:String>UiPath.Core</x:String>
       <x:String>UiPath.Core.Activities</x:String>
       <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Activities.DynamicUpdate</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -65,6 +68,7 @@
       <AssemblyReference>UiPath.IntelligentOCR</AssemblyReference>
       <AssemblyReference>UiPath.Cryptography</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <sap:WorkflowViewStateService.ViewState>
@@ -73,7 +77,7 @@
       <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence sap2010:Annotation.AnnotationText="By scraping the page number, it knows for how long to fetch invoices" DisplayName="Extract_invoices" sap:VirtualizedContainerService.HintSize="3264,11567" sap2010:WorkflowViewState.IdRef="Sequence_2">
+  <Sequence sap2010:Annotation.AnnotationText="By scraping the page number, it knows for how long to fetch invoices" DisplayName="Extract_invoices" sap:VirtualizedContainerService.HintSize="3304,12110" sap2010:WorkflowViewState.IdRef="Sequence_2">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Default="[new DataTable()]" Name="ExtractDataTable" />
       <Variable x:TypeArguments="s:String[]" sap2010:Annotation.AnnotationText="Parts of the &quot;lastPage&quot; variable.&#xA;parts(0) = &quot;sur&quot;&#xA;parts(1) = &quot;x&quot; where x is total number of pages" sap2010:WorkflowViewState.IdRef="Variable`1_1" Name="parts">
@@ -106,13 +110,13 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:BrowserScope Browser="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" UiBrowser="{x:Null}" BrowserType="Chrome" DisplayName="Attach Browser " sap:VirtualizedContainerService.HintSize="3222,11311" sap2010:WorkflowViewState.IdRef="BrowserScope_1" InformativeScreenshot="0c8d13bc0bbbfabbbf9d7576eb7eca4b" Selector="&lt;html app='chrome.exe' title='GIS e-invoicing' /&gt;">
+    <ui:BrowserScope Browser="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" UiBrowser="{x:Null}" BrowserType="Chrome" DisplayName="Attach Browser " sap:VirtualizedContainerService.HintSize="3262,11854" sap2010:WorkflowViewState.IdRef="BrowserScope_1" InformativeScreenshot="0c8d13bc0bbbfabbbf9d7576eb7eca4b" Selector="&lt;html app='chrome.exe' title='GIS e-invoicing' /&gt;">
       <ui:BrowserScope.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Change Page" sap:VirtualizedContainerService.HintSize="3188,11165" sap2010:WorkflowViewState.IdRef="Sequence_15">
+          <Sequence DisplayName="Change Page" sap:VirtualizedContainerService.HintSize="3228,11708" sap2010:WorkflowViewState.IdRef="Sequence_15">
             <Sequence.Variables>
               <Variable x:TypeArguments="ui:GenericValue" Name="invoicesNumber" />
               <Variable x:TypeArguments="s:String[]" Name="tmpArray" />
@@ -123,13 +127,13 @@
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Delay Duration="00:00:10" sap:VirtualizedContainerService.HintSize="3146,22" sap2010:WorkflowViewState.IdRef="Delay_4" />
-            <ui:UiElementExists Exists="{x:Null}" DisplayName="Wait for page loading" sap:VirtualizedContainerService.HintSize="3146,106" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+            <Delay Duration="00:00:10" sap:VirtualizedContainerService.HintSize="3186,22" sap2010:WorkflowViewState.IdRef="Delay_4" />
+            <ui:UiElementExists Exists="{x:Null}" DisplayName="Wait for page loading" sap:VirtualizedContainerService.HintSize="3186,106" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
               <ui:UiElementExists.Target>
                 <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="88996026-50b9-4cd3-bc55-ea9c2d3d75e5" InformativeScreenshot="b52a4f342e2ebf1d77646ab5361ac582" Selector="&lt;webctrl tag='TABLE' class='dataTable' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
               </ui:UiElementExists.Target>
             </ui:UiElementExists>
-            <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get pages number" sap:VirtualizedContainerService.HintSize="3146,106" sap2010:WorkflowViewState.IdRef="GetValue_4">
+            <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get pages number" sap:VirtualizedContainerService.HintSize="3186,106" sap2010:WorkflowViewState.IdRef="GetValue_4">
               <ui:GetValue.Target>
                 <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="8ed88da9-38ad-4e72-aa62-254d9e1461e2" InformativeScreenshot="4eb861b2c3651b481fcb0214463f7f79" Selector="&lt;webctrl aaname='sur *' class='label' parentclass='paginationPanelRight' /&gt;" WaitForReady="COMPLETE">
                   <ui:Target.TimeoutMS>
@@ -147,7 +151,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:GetValue>
-            <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get page number" sap:VirtualizedContainerService.HintSize="3146,106" sap2010:WorkflowViewState.IdRef="GetValue_8">
+            <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get page number" sap:VirtualizedContainerService.HintSize="3186,106" sap2010:WorkflowViewState.IdRef="GetValue_8">
               <ui:GetValue.Target>
                 <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e8684ee0-ef28-4c98-8f24-d2b3a0be09ff" InformativeScreenshot="2a37cdbf975009b07c674e32ac307bd0" Selector="&lt;webctrl aaname='sur *' idx='1' parentid='POC_LISTEFACTURESVIEW' tag='DIV' /&gt;" WaitForReady="COMPLETE">
                   <ui:Target.TimeoutMS>
@@ -165,7 +169,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:GetValue>
-            <Assign sap:VirtualizedContainerService.HintSize="3146,60" sap2010:WorkflowViewState.IdRef="Assign_20">
+            <Assign sap:VirtualizedContainerService.HintSize="3186,60" sap2010:WorkflowViewState.IdRef="Assign_20">
               <Assign.To>
                 <OutArgument x:TypeArguments="s:String[]">[tmpArray]</OutArgument>
               </Assign.To>
@@ -173,7 +177,7 @@
                 <InArgument x:TypeArguments="s:String[]">[invoicesNumber.Split({" "})]</InArgument>
               </Assign.Value>
             </Assign>
-            <Assign sap:VirtualizedContainerService.HintSize="3146,60" sap2010:WorkflowViewState.IdRef="Assign_21">
+            <Assign sap:VirtualizedContainerService.HintSize="3186,60" sap2010:WorkflowViewState.IdRef="Assign_21">
               <Assign.To>
                 <OutArgument x:TypeArguments="ui:GenericValue">[out_ScrapedNumber]</OutArgument>
               </Assign.To>
@@ -181,7 +185,7 @@
                 <InArgument x:TypeArguments="ui:GenericValue">[tmpArray(1)]</InArgument>
               </Assign.Value>
             </Assign>
-            <Assign DisplayName="Find actual number" sap:VirtualizedContainerService.HintSize="3146,60" sap2010:WorkflowViewState.IdRef="Assign_5">
+            <Assign DisplayName="Find actual number" sap:VirtualizedContainerService.HintSize="3186,60" sap2010:WorkflowViewState.IdRef="Assign_5">
               <Assign.To>
                 <OutArgument x:TypeArguments="s:String[]">[parts]</OutArgument>
               </Assign.To>
@@ -189,7 +193,7 @@
                 <InArgument x:TypeArguments="s:String[]">[lastPage.Split({" "})]</InArgument>
               </Assign.Value>
             </Assign>
-            <DoWhile DisplayName="Saving cycle" sap:VirtualizedContainerService.HintSize="3146,10273" sap2010:WorkflowViewState.IdRef="DoWhile_3">
+            <DoWhile DisplayName="Saving cycle" sap:VirtualizedContainerService.HintSize="3186,10816" sap2010:WorkflowViewState.IdRef="DoWhile_3">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -197,28 +201,28 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
               <DoWhile.Condition>[NOT currentPage.Equals(parts(1))]</DoWhile.Condition>
-              <Sequence sap:VirtualizedContainerService.HintSize="3100,10112" sap2010:WorkflowViewState.IdRef="Sequence_48">
+              <Sequence sap:VirtualizedContainerService.HintSize="3140,10655" sap2010:WorkflowViewState.IdRef="Sequence_48">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Sequence sap:VirtualizedContainerService.HintSize="3058,9754" sap2010:WorkflowViewState.IdRef="Sequence_42">
+                <Sequence sap:VirtualizedContainerService.HintSize="3098,10297" sap2010:WorkflowViewState.IdRef="Sequence_42">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Sequence DisplayName="Extraction and Saving" sap:VirtualizedContainerService.HintSize="3016,9662" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                  <Sequence DisplayName="Extraction and Saving" sap:VirtualizedContainerService.HintSize="3056,10205" sap2010:WorkflowViewState.IdRef="Sequence_14">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:ClearDataTable DataTable="[ExtractDataTable]" DisplayName="Clean this page's table" sap:VirtualizedContainerService.HintSize="2974,79" sap2010:WorkflowViewState.IdRef="ClearDataTable_4" />
-                    <Delay Duration="00:00:10" sap:VirtualizedContainerService.HintSize="2974,22" sap2010:WorkflowViewState.IdRef="Delay_5" />
-                    <DoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="2974,267" sap2010:WorkflowViewState.IdRef="DoWhile_4" Condition="[ExtractDataTable is nothing]">
+                    <ui:ClearDataTable DataTable="[ExtractDataTable]" DisplayName="Clean this page's table" sap:VirtualizedContainerService.HintSize="3014,79" sap2010:WorkflowViewState.IdRef="ClearDataTable_4" />
+                    <Delay Duration="00:00:10" sap:VirtualizedContainerService.HintSize="3014,22" sap2010:WorkflowViewState.IdRef="Delay_5" />
+                    <DoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="3014,267" sap2010:WorkflowViewState.IdRef="DoWhile_4" Condition="[ExtractDataTable is nothing]">
                       <ui:ExtractData NextLinkSelector="{x:Null}" SimulateClick="{x:Null}" ContinueOnError="True" DataTable="[ExtractDataTable]" DelayBetweenPagesMS="300" DisplayName="Extract invoices" ExtractMetadata="&lt;extract-table get_columns_name='0' get_empty_columns='0' /&gt;" sap:VirtualizedContainerService.HintSize="314,106" sap2010:WorkflowViewState.IdRef="ExtractData_2" MaxNumberOfResults="0">
                         <ui:ExtractData.Target>
                           <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="effdcb37-76ca-4224-8489-124f4d735231" InformativeScreenshot="af8693e5a4a15453221b3c63872b7d62" Selector="&lt;webctrl tag='TABLE' class='dataTable' /&gt;" WaitForReady="COMPLETE">
@@ -235,8 +239,8 @@
                         </sap:WorkflowViewStateService.ViewState>
                       </ui:ExtractData>
                     </DoWhile>
-                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="2974,91" sap2010:WorkflowViewState.IdRef="LogMessage_16" Level="Info" Message="[&quot;I found &quot; + ExtractDataTable.Rows.Count.ToString + &quot; rows&quot;]" />
-                    <ui:GetFullText DisplayName="Get Full Text" sap:VirtualizedContainerService.HintSize="2974,106" sap2010:WorkflowViewState.IdRef="GetFullText_1" IgnoreHidden="False">
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="3014,91" sap2010:WorkflowViewState.IdRef="LogMessage_16" Level="Info" Message="[&quot;I found &quot; + ExtractDataTable.Rows.Count.ToString + &quot; rows&quot;]" />
+                    <ui:GetFullText DisplayName="Get Full Text" sap:VirtualizedContainerService.HintSize="3014,106" sap2010:WorkflowViewState.IdRef="GetFullText_1" IgnoreHidden="False">
                       <ui:GetFullText.Target>
                         <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="da36139f-f71c-4ddb-95e4-91374be97d4b" InformativeScreenshot="9dfcfb22df9cadb9d1c41547bf70a7f9" Selector="&lt;webctrl aaname='sur *' class='gwt-Label label nbVoMax' parentclass='paginationPanelLeft' /&gt;" WaitForReady="INTERACTIVE">
                           <ui:Target.TimeoutMS>
@@ -248,7 +252,7 @@
                         <OutArgument x:TypeArguments="ui:GenericValue">[totalNumber]</OutArgument>
                       </ui:GetFullText.Text>
                     </ui:GetFullText>
-                    <If Condition="[totalNumber = &quot;sur 0&quot;]" sap:VirtualizedContainerService.HintSize="2974,8805" sap2010:WorkflowViewState.IdRef="If_3">
+                    <If Condition="[totalNumber = &quot;sur 0&quot;]" sap:VirtualizedContainerService.HintSize="3014,9348" sap2010:WorkflowViewState.IdRef="If_3">
                       <If.Then>
                         <Sequence sap:VirtualizedContainerService.HintSize="304,214" sap2010:WorkflowViewState.IdRef="Sequence_21">
                           <sap:WorkflowViewStateService.ViewState>
@@ -268,13 +272,13 @@
                         </Sequence>
                       </If.Then>
                       <If.Else>
-                        <Sequence sap:VirtualizedContainerService.HintSize="2625,8648" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                        <Sequence sap:VirtualizedContainerService.HintSize="2665,9191" sap2010:WorkflowViewState.IdRef="Sequence_20">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <TryCatch DisplayName="Try to click" sap:VirtualizedContainerService.HintSize="2583,1011" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                          <TryCatch DisplayName="Try to click" sap:VirtualizedContainerService.HintSize="2623,1011" sap2010:WorkflowViewState.IdRef="TryCatch_2">
                             <TryCatch.Try>
                               <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Click first invoice" sap:VirtualizedContainerService.HintSize="314,106" sap2010:WorkflowViewState.IdRef="Click_17" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
                                 <ui:Click.CursorPosition>
@@ -383,14 +387,14 @@
                               </Sequence>
                             </If.Then>
                           </If>
-                          <Sequence DisplayName="Find Correct Selector" sap:VirtualizedContainerService.HintSize="2583,6893" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                          <Sequence DisplayName="Find Correct Selector" sap:VirtualizedContainerService.HintSize="2623,7436" sap2010:WorkflowViewState.IdRef="Sequence_13">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
-                            <Assign DisplayName="Find row ID" sap:VirtualizedContainerService.HintSize="2541,60" sap2010:WorkflowViewState.IdRef="Assign_6">
+                            <Assign DisplayName="Find row ID" sap:VirtualizedContainerService.HintSize="2581,60" sap2010:WorkflowViewState.IdRef="Assign_6">
                               <Assign.To>
                                 <OutArgument x:TypeArguments="ui:GenericValue">[rowCount]</OutArgument>
                               </Assign.To>
@@ -398,10 +402,10 @@
                                 <InArgument x:TypeArguments="ui:GenericValue">[ExtractDataTable.Rows.Count - 1]</InArgument>
                               </Assign.Value>
                             </Assign>
-                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="2541,91" sap2010:WorkflowViewState.IdRef="LogMessage_17" Level="Info" Message="[&quot;rowCount is &quot; + rowCount]" />
-                            <If Condition="[rowCount = 1]" sap:VirtualizedContainerService.HintSize="2541,6570" sap2010:WorkflowViewState.IdRef="If_2">
+                            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="2581,91" sap2010:WorkflowViewState.IdRef="LogMessage_17" Level="Info" Message="[&quot;rowCount is &quot; + rowCount]" />
+                            <If Condition="[rowCount = 1]" sap:VirtualizedContainerService.HintSize="2581,7113" sap2010:WorkflowViewState.IdRef="If_2">
                               <If.Then>
-                                <Sequence sap:VirtualizedContainerService.HintSize="478,861" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                                <Sequence sap:VirtualizedContainerService.HintSize="478,821" sap2010:WorkflowViewState.IdRef="Sequence_19">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -413,7 +417,7 @@
                                       <InArgument x:TypeArguments="x:String" x:Key="in_Path">[in_Path]</InArgument>
                                     </ui:InvokeWorkflowFile.Arguments>
                                   </ui:InvokeWorkflowFile>
-                                  <ui:CommentOut sap2010:Annotation.AnnotationText="Remove Comment activity if browser is IE " DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="436,353" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                                  <ui:CommentOut sap2010:Annotation.AnnotationText="Remove Comment activity if browser is IE " DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="436,313" sap2010:WorkflowViewState.IdRef="CommentOut_2">
                                     <ui:CommentOut.Body>
                                       <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="376,204" sap2010:WorkflowViewState.IdRef="Sequence_23">
                                         <sap:WorkflowViewStateService.ViewState>
@@ -438,15 +442,15 @@
                                 </Sequence>
                               </If.Then>
                               <If.Else>
-                                <Sequence sap:VirtualizedContainerService.HintSize="2018,6413" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                                <Sequence sap:VirtualizedContainerService.HintSize="2058,6956" sap2010:WorkflowViewState.IdRef="Sequence_18">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <ui:CommentOut sap2010:Annotation.AnnotationText="BD 01/10/19&#xA;Added comment section, press ctrl+e to remove for test runs with less invoices" DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="1976,123" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                                  <ui:CommentOut sap2010:Annotation.AnnotationText="BD 01/10/19&#xA;Added comment section, press ctrl+e to remove for test runs with less invoices" DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="2016,123" sap2010:WorkflowViewState.IdRef="CommentOut_3">
                                     <ui:CommentOut.Body>
-                                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="573,671" sap2010:WorkflowViewState.IdRef="Sequence_44">
+                                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="593,681" sap2010:WorkflowViewState.IdRef="Sequence_44">
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -457,7 +461,7 @@
                                             <OutArgument x:TypeArguments="x:Int32">[checkTest]</OutArgument>
                                           </ui:GetRobotAsset.Value>
                                         </ui:GetRobotAsset>
-                                        <If sap2010:Annotation.AnnotationText="Based on the argument in main workflow, this check is to decide if the run is a test or an official one" Condition="[checkTest = 0]" sap:VirtualizedContainerService.HintSize="531,517" sap2010:WorkflowViewState.IdRef="If_7">
+                                        <If sap2010:Annotation.AnnotationText="Based on the argument in main workflow, this check is to decide if the run is a test or an official one" Condition="[checkTest = 0]" sap:VirtualizedContainerService.HintSize="551,527" sap2010:WorkflowViewState.IdRef="If_7">
                                           <sap:WorkflowViewStateService.ViewState>
                                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                               <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
@@ -521,7 +525,7 @@
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
                                   </ui:CommentOut>
-                                  <Sequence sap:VirtualizedContainerService.HintSize="1976,294" sap2010:WorkflowViewState.IdRef="Sequence_47">
+                                  <Sequence sap:VirtualizedContainerService.HintSize="2016,294" sap2010:WorkflowViewState.IdRef="Sequence_47">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -549,7 +553,7 @@
                                       </sap:WorkflowViewStateService.ViewState>
                                     </Assign>
                                   </Sequence>
-                                  <ui:Click DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DelayBefore="500" DisplayName="Click last invoice" sap:VirtualizedContainerService.HintSize="1976,106" sap2010:WorkflowViewState.IdRef="Click_20" KeyModifiers="Shift" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                                  <ui:Click DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DelayBefore="500" DisplayName="Click last invoice" sap:VirtualizedContainerService.HintSize="2016,106" sap2010:WorkflowViewState.IdRef="Click_20" KeyModifiers="Shift" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
                                     <ui:Click.CursorPosition>
                                       <ui:CursorPosition Position="Center">
                                         <ui:CursorPosition.OffsetX>
@@ -641,7 +645,7 @@
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
                                   </ui:CommentOut>
-                                  <ui:Click DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DelayBefore="500" DisplayName="Right mouse button" sap:VirtualizedContainerService.HintSize="1976,106" sap2010:WorkflowViewState.IdRef="Click_21" KeyModifiers="None" MouseButton="BTN_RIGHT" SendWindowMessages="False" SimulateClick="False">
+                                  <ui:Click DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DelayBefore="500" DisplayName="Right mouse button" sap:VirtualizedContainerService.HintSize="2016,106" sap2010:WorkflowViewState.IdRef="Click_21" KeyModifiers="None" MouseButton="BTN_RIGHT" SendWindowMessages="False" SimulateClick="False">
                                     <ui:Click.CursorPosition>
                                       <ui:CursorPosition Position="Center">
                                         <ui:CursorPosition.OffsetX>
@@ -666,9 +670,9 @@
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
                                   </ui:Click>
-                                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="1976,51" sap2010:WorkflowViewState.IdRef="CommentOut_5">
+                                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="2016,51" sap2010:WorkflowViewState.IdRef="CommentOut_5">
                                     <ui:CommentOut.Body>
-                                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="398,230" sap2010:WorkflowViewState.IdRef="Sequence_46">
+                                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="418,230" sap2010:WorkflowViewState.IdRef="Sequence_46">
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -715,7 +719,7 @@
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
                                   </ui:CommentOut>
-                                  <ui:Hover DelayBefore="{x:Null}" DelayMS="{x:Null}" DisplayName="Select &quot;Download&quot; button" sap:VirtualizedContainerService.HintSize="1976,106" sap2010:WorkflowViewState.IdRef="Hover_3" SendWindowMessages="False" SimulateHover="False">
+                                  <ui:Hover DelayBefore="{x:Null}" DelayMS="{x:Null}" DisplayName="Select &quot;Download&quot; button" sap:VirtualizedContainerService.HintSize="2016,106" sap2010:WorkflowViewState.IdRef="Hover_3" SendWindowMessages="False" SimulateHover="False">
                                     <ui:Hover.CursorPosition>
                                       <ui:CursorPosition Position="Center">
                                         <ui:CursorPosition.OffsetX>
@@ -740,7 +744,7 @@
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
                                   </ui:Hover>
-                                  <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Select type of download" sap:VirtualizedContainerService.HintSize="1976,106" sap2010:WorkflowViewState.IdRef="Click_22" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                                  <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Select type of download" sap:VirtualizedContainerService.HintSize="2016,106" sap2010:WorkflowViewState.IdRef="Click_22" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
                                     <ui:Click.CursorPosition>
                                       <ui:CursorPosition Position="Center">
                                         <ui:CursorPosition.OffsetX>
@@ -765,75 +769,119 @@
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
                                   </ui:Click>
-                                  <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window ' Page'" sap:VirtualizedContainerService.HintSize="1976,344" sap2010:WorkflowViewState.IdRef="WindowScope_7" InformativeScreenshot="e00d7d13387917a26cfe2ab710c3f60c" Selector="&lt;html app='chrome.exe' /&gt;">
-                                    <ui:WindowScope.Body>
-                                      <ActivityAction x:TypeArguments="x:Object">
-                                        <ActivityAction.Argument>
-                                          <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
-                                        </ActivityAction.Argument>
-                                        <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="376,198" sap2010:WorkflowViewState.IdRef="Sequence_39">
-                                          <sap:WorkflowViewStateService.ViewState>
-                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                            </scg:Dictionary>
-                                          </sap:WorkflowViewStateService.ViewState>
-                                          <ui:GetFullText DisplayName="Get Full Text 'chrome.exe GIS'" sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="GetFullText_4" IgnoreHidden="True">
-                                            <ui:GetFullText.Target>
-                                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="fb148403-04ec-4da5-8020-2da4deb6208b" InformativeScreenshot="4a7f7848cd2c6c253c878a9e443f6917" Selector="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='GIS e-invoicing - Google Chrome' /&gt;&lt;ctrl name='www.pasrel.com says' role='dialog' /&gt;&lt;ctrl idx='7' role='pane' /&gt;" WaitForReady="INTERACTIVE">
-                                                <ui:Target.TimeoutMS>
-                                                  <InArgument x:TypeArguments="x:Int32" />
-                                                </ui:Target.TimeoutMS>
-                                              </ui:Target>
-                                            </ui:GetFullText.Target>
-                                            <ui:GetFullText.Text>
-                                              <OutArgument x:TypeArguments="ui:GenericValue">[chromeText]</OutArgument>
-                                            </ui:GetFullText.Text>
-                                          </ui:GetFullText>
-                                        </Sequence>
-                                      </ActivityAction>
-                                    </ui:WindowScope.Body>
-                                  </ui:WindowScope>
-                                  <If Condition="[chromeText.Contains(&quot;demandée s'apprete a ouvrir beaucoup de documents&quot;) = True]" sap:VirtualizedContainerService.HintSize="1976,432" sap2010:WorkflowViewState.IdRef="If_4">
-                                    <If.Then>
-                                      <Sequence sap:VirtualizedContainerService.HintSize="376,246" sap2010:WorkflowViewState.IdRef="Sequence_40">
+                                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="2016,514" sap2010:WorkflowViewState.IdRef="CommentOut_6">
+                                    <ui:CommentOut.Body>
+                                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="476,436" sap2010:WorkflowViewState.IdRef="Sequence_49">
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                           </scg:Dictionary>
                                         </sap:WorkflowViewStateService.ViewState>
-                                        <ui:ClickImage ContinueOnError="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click Image 'chrome.exe Chrome'" sap:VirtualizedContainerService.HintSize="334,154" sap2010:WorkflowViewState.IdRef="ClickImage_2" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False">
-                                          <ui:ClickImage.CursorPosition>
-                                            <ui:CursorPosition Position="Center">
-                                              <ui:CursorPosition.OffsetX>
-                                                <InArgument x:TypeArguments="x:Int32" />
-                                              </ui:CursorPosition.OffsetX>
-                                              <ui:CursorPosition.OffsetY>
-                                                <InArgument x:TypeArguments="x:Int32" />
-                                              </ui:CursorPosition.OffsetY>
-                                            </ui:CursorPosition>
-                                          </ui:ClickImage.CursorPosition>
-                                          <ui:ClickImage.Image>
-                                            <ui:ImageTarget Image="{x:Null}" Accuracy="0.8" Profile="Basic" TargetImageBase64="iVBORw0KGgoAAAANSUhEUgAAAEgAAAAjCAYAAAA33kzeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJySURBVGhD7Zq9ThtBFIXzHHmB8AR+A14AdzwBPUUKJCqXSRUlhdsUxJ0LpNCEzhQE0Wzhgq0sF1mIzQLWLusfLnN2fMd3syO6HUeaOdKR7/ysrfk0c8f2zDsKelM1QIO4oPa3Ke0cJfT+8I9XxpgxdjBgVQB9OnuyPuijwQIygEANDR8UxR+XGaXZy7rFL2HsYAAWYGIA7X2dlJU/o2c6U979/NfQ9MWtzl05dkBCGUwMIM45EDrKB30yJgZWD2IwMYC4g4x9tWQQAFksGQRAFksGAZDFkkEAZLFkEABZLBkEQBZLBlsCNKXucEHpvPw4pRWN4hkddLg9oxtVm8aPutyZ0RX6TnLar7xPM4Y43gKgW+qO8TNmRTfRjD5+f6Av13NKVE2eZGsAEtCEeonqP19Qr/vvezVjiGP3gE6eSxij62mlvnWBKfJCV6cobwDtXy4oVzAH/dtK/yYNcewcUDtaqk9Qs8EsJ7aGkgzvTZyOCxrhVYFqVfo2a4hj54CO4xVRVtBxre2RBhkvKw1Ia0l9R0uLDXHsHNDBcD2Dam0ayijCvwq8xHKnyZkNcew+B50WKqfUc1Bb5RrMlvMTlBmQWlr9glKORf8mDXHsHhDvSnIXi9SWr2ry8WwNYQMIu165LJHAf7lJ1BDHWwCk3LmnbrwsoWjp70GbZSQBoazzk6utHuJ4O4D+c0sGAZDFkkEAZLFkEABZLBkEQBZLBgGQxZJBAGSxZBAAWSwZGEB83AqFg0N9cAgmBpA8eoZ9PXrG2K1Hz3x5AcetOJ/29fJC73dujuErlxegcP1l49r1FxaoYWpxTvLJGDPGDgZaRK8/Z6sUykOFoAAAAABJRU5ErkJggg==" />
-                                          </ui:ClickImage.Image>
-                                          <ui:ClickImage.Target>
-                                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="030fa548-57bc-44e3-8ba7-368f29f93e30" WaitForReady="INTERACTIVE">
-                                              <ui:Target.TimeoutMS>
-                                                <InArgument x:TypeArguments="x:Int32" />
-                                              </ui:Target.TimeoutMS>
-                                            </ui:Target>
-                                          </ui:ClickImage.Target>
-                                        </ui:ClickImage>
+                                        <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" TimeoutMS="{x:Null}" Window="{x:Null}" DisplayName="Attach Window ' Page'" sap:VirtualizedContainerService.HintSize="434,344" sap2010:WorkflowViewState.IdRef="WindowScope_7" InformativeScreenshot="e00d7d13387917a26cfe2ab710c3f60c" Selector="&lt;html app='chrome.exe' /&gt;">
+                                          <ui:WindowScope.Body>
+                                            <ActivityAction x:TypeArguments="x:Object">
+                                              <ActivityAction.Argument>
+                                                <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                                              </ActivityAction.Argument>
+                                              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="376,198" sap2010:WorkflowViewState.IdRef="Sequence_39">
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                                <ui:GetFullText DisplayName="Get Full Text 'chrome.exe GIS'" sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="GetFullText_4" IgnoreHidden="True">
+                                                  <ui:GetFullText.Target>
+                                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="fb148403-04ec-4da5-8020-2da4deb6208b" InformativeScreenshot="4a7f7848cd2c6c253c878a9e443f6917" Selector="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='GIS e-invoicing - Google Chrome' /&gt;&lt;ctrl name='www.pasrel.com says' role='dialog' /&gt;&lt;ctrl idx='7' role='pane' /&gt;" WaitForReady="INTERACTIVE">
+                                                      <ui:Target.TimeoutMS>
+                                                        <InArgument x:TypeArguments="x:Int32" />
+                                                      </ui:Target.TimeoutMS>
+                                                    </ui:Target>
+                                                  </ui:GetFullText.Target>
+                                                  <ui:GetFullText.Text>
+                                                    <OutArgument x:TypeArguments="ui:GenericValue">[chromeText]</OutArgument>
+                                                  </ui:GetFullText.Text>
+                                                </ui:GetFullText>
+                                              </Sequence>
+                                            </ActivityAction>
+                                          </ui:WindowScope.Body>
+                                        </ui:WindowScope>
                                       </Sequence>
-                                    </If.Then>
-                                  </If>
-                                  <ui:UiElementExists DisplayName="Element Exists 'chrome.exe  Save As'" Exists="[saveAsExists]" sap:VirtualizedContainerService.HintSize="1976,106" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
+                                    </ui:CommentOut.Body>
+                                  </ui:CommentOut>
+                                  <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="2016,602" sap2010:WorkflowViewState.IdRef="CommentOut_7">
+                                    <ui:CommentOut.Body>
+                                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="526,524" sap2010:WorkflowViewState.IdRef="Sequence_50">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <If Condition="[chromeText.Contains(&quot;demandée s'apprete a ouvrir beaucoup de documents&quot;) = True]" sap:VirtualizedContainerService.HintSize="484,432" sap2010:WorkflowViewState.IdRef="If_4">
+                                          <If.Then>
+                                            <Sequence sap:VirtualizedContainerService.HintSize="376,246" sap2010:WorkflowViewState.IdRef="Sequence_40">
+                                              <sap:WorkflowViewStateService.ViewState>
+                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                </scg:Dictionary>
+                                              </sap:WorkflowViewStateService.ViewState>
+                                              <ui:ClickImage ContinueOnError="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click Image 'chrome.exe Chrome'" sap:VirtualizedContainerService.HintSize="334,154" sap2010:WorkflowViewState.IdRef="ClickImage_2" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False">
+                                                <ui:ClickImage.CursorPosition>
+                                                  <ui:CursorPosition Position="Center">
+                                                    <ui:CursorPosition.OffsetX>
+                                                      <InArgument x:TypeArguments="x:Int32" />
+                                                    </ui:CursorPosition.OffsetX>
+                                                    <ui:CursorPosition.OffsetY>
+                                                      <InArgument x:TypeArguments="x:Int32" />
+                                                    </ui:CursorPosition.OffsetY>
+                                                  </ui:CursorPosition>
+                                                </ui:ClickImage.CursorPosition>
+                                                <ui:ClickImage.Image>
+                                                  <ui:ImageTarget Image="{x:Null}" Accuracy="0.8" Profile="Basic" TargetImageBase64="iVBORw0KGgoAAAANSUhEUgAAAEgAAAAjCAYAAAA33kzeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJySURBVGhD7Zq9ThtBFIXzHHmB8AR+A14AdzwBPUUKJCqXSRUlhdsUxJ0LpNCEzhQE0Wzhgq0sF1mIzQLWLusfLnN2fMd3syO6HUeaOdKR7/ysrfk0c8f2zDsKelM1QIO4oPa3Ke0cJfT+8I9XxpgxdjBgVQB9OnuyPuijwQIygEANDR8UxR+XGaXZy7rFL2HsYAAWYGIA7X2dlJU/o2c6U979/NfQ9MWtzl05dkBCGUwMIM45EDrKB30yJgZWD2IwMYC4g4x9tWQQAFksGQRAFksGAZDFkkEAZLFkEABZLBkEQBZLBlsCNKXucEHpvPw4pRWN4hkddLg9oxtVm8aPutyZ0RX6TnLar7xPM4Y43gKgW+qO8TNmRTfRjD5+f6Av13NKVE2eZGsAEtCEeonqP19Qr/vvezVjiGP3gE6eSxij62mlvnWBKfJCV6cobwDtXy4oVzAH/dtK/yYNcewcUDtaqk9Qs8EsJ7aGkgzvTZyOCxrhVYFqVfo2a4hj54CO4xVRVtBxre2RBhkvKw1Ia0l9R0uLDXHsHNDBcD2Dam0ayijCvwq8xHKnyZkNcew+B50WKqfUc1Bb5RrMlvMTlBmQWlr9glKORf8mDXHsHhDvSnIXi9SWr2ry8WwNYQMIu165LJHAf7lJ1BDHWwCk3LmnbrwsoWjp70GbZSQBoazzk6utHuJ4O4D+c0sGAZDFkkEAZLFkEABZLBkEQBZLBgGQxZJBAGSxZBAAWSwZGEB83AqFg0N9cAgmBpA8eoZ9PXrG2K1Hz3x5AcetOJ/29fJC73dujuErlxegcP1l49r1FxaoYWpxTvLJGDPGDgZaRK8/Z6sUykOFoAAAAABJRU5ErkJggg==" />
+                                                </ui:ClickImage.Image>
+                                                <ui:ClickImage.Target>
+                                                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="030fa548-57bc-44e3-8ba7-368f29f93e30" WaitForReady="INTERACTIVE">
+                                                    <ui:Target.TimeoutMS>
+                                                      <InArgument x:TypeArguments="x:Int32" />
+                                                    </ui:Target.TimeoutMS>
+                                                  </ui:Target>
+                                                </ui:ClickImage.Target>
+                                              </ui:ClickImage>
+                                            </Sequence>
+                                          </If.Then>
+                                        </If>
+                                      </Sequence>
+                                    </ui:CommentOut.Body>
+                                  </ui:CommentOut>
+                                  <ui:ClickImage DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click Image 'chrome.exe Chrome'" sap:VirtualizedContainerService.HintSize="2016,154" sap2010:WorkflowViewState.IdRef="ClickImage_3" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False">
+                                    <ui:ClickImage.CursorPosition>
+                                      <ui:CursorPosition Position="Center">
+                                        <ui:CursorPosition.OffsetX>
+                                          <InArgument x:TypeArguments="x:Int32" />
+                                        </ui:CursorPosition.OffsetX>
+                                        <ui:CursorPosition.OffsetY>
+                                          <InArgument x:TypeArguments="x:Int32" />
+                                        </ui:CursorPosition.OffsetY>
+                                      </ui:CursorPosition>
+                                    </ui:ClickImage.CursorPosition>
+                                    <ui:ClickImage.Image>
+                                      <ui:ImageTarget Image="{x:Null}" Accuracy="0.8" Profile="Basic" TargetImageBase64="iVBORw0KGgoAAAANSUhEUgAAAEgAAAAjCAYAAAA33kzeAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJySURBVGhD7Zq9ThtBFIXzHHmB8AR+A14AdzwBPUUKJCqXSRUlhdsUxJ0LpNCEzhQE0Wzhgq0sF1mIzQLWLusfLnN2fMd3syO6HUeaOdKR7/ysrfk0c8f2zDsKelM1QIO4oPa3Ke0cJfT+8I9XxpgxdjBgVQB9OnuyPuijwQIygEANDR8UxR+XGaXZy7rFL2HsYAAWYGIA7X2dlJU/o2c6U979/NfQ9MWtzl05dkBCGUwMIM45EDrKB30yJgZWD2IwMYC4g4x9tWQQAFksGQRAFksGAZDFkkEAZLFkEABZLBkEQBZLBlsCNKXucEHpvPw4pRWN4hkddLg9oxtVm8aPutyZ0RX6TnLar7xPM4Y43gKgW+qO8TNmRTfRjD5+f6Av13NKVE2eZGsAEtCEeonqP19Qr/vvezVjiGP3gE6eSxij62mlvnWBKfJCV6cobwDtXy4oVzAH/dtK/yYNcewcUDtaqk9Qs8EsJ7aGkgzvTZyOCxrhVYFqVfo2a4hj54CO4xVRVtBxre2RBhkvKw1Ia0l9R0uLDXHsHNDBcD2Dam0ayijCvwq8xHKnyZkNcew+B50WKqfUc1Bb5RrMlvMTlBmQWlr9glKORf8mDXHsHhDvSnIXi9SWr2ry8WwNYQMIu165LJHAf7lJ1BDHWwCk3LmnbrwsoWjp70GbZSQBoazzk6utHuJ4O4D+c0sGAZDFkkEAZLFkEABZLBkEQBZLBgGQxZJBAGSxZBAAWSwZGEB83AqFg0N9cAgmBpA8eoZ9PXrG2K1Hz3x5AcetOJ/29fJC73dujuErlxegcP1l49r1FxaoYWpxTvLJGDPGDgZaRK8/Z6sUykOFoAAAAABJRU5ErkJggg==" />
+                                    </ui:ClickImage.Image>
+                                    <ui:ClickImage.Target>
+                                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="030fa548-57bc-44e3-8ba7-368f29f93e30" WaitForReady="INTERACTIVE">
+                                        <ui:Target.TimeoutMS>
+                                          <InArgument x:TypeArguments="x:Int32" />
+                                        </ui:Target.TimeoutMS>
+                                      </ui:Target>
+                                    </ui:ClickImage.Target>
+                                  </ui:ClickImage>
+                                  <ui:UiElementExists DisplayName="Element Exists 'chrome.exe  Save As'" Exists="[saveAsExists]" sap:VirtualizedContainerService.HintSize="2016,106" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
                                     <ui:UiElementExists.Target>
                                       <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="ca2d94fb-d0ee-4b1a-881e-cf5e56e3e4ae" InformativeScreenshot="ae3c6d0baac3a2a83a3e0c49d0818274" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
                                     </ui:UiElementExists.Target>
                                   </ui:UiElementExists>
-                                  <If Condition="[saveAsExists = true]" sap:VirtualizedContainerService.HintSize="1976,2830" sap2010:WorkflowViewState.IdRef="If_5">
+                                  <If Condition="[saveAsExists = true]" sap:VirtualizedContainerService.HintSize="2016,2839" sap2010:WorkflowViewState.IdRef="If_5">
                                     <If.Then>
-                                      <While sap2010:Annotation.AnnotationText="&quot;countInvoices &lt; 5&quot; is just for testing, actual value is &quot;rowCount&quot;" sap:VirtualizedContainerService.HintSize="1637,2681" sap2010:WorkflowViewState.IdRef="While_3">
+                                      <While sap2010:Annotation.AnnotationText="&quot;countInvoices &lt; 5&quot; is just for testing, actual value is &quot;rowCount&quot;" sap:VirtualizedContainerService.HintSize="1657,2682" sap2010:WorkflowViewState.IdRef="While_3">
                                         <sap:WorkflowViewStateService.ViewState>
                                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
